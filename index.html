@@ -145,10 +145,24 @@ const lessonExamples = {
  "SQL aggregate functions":{code:"SELECT Department, AVG(Salary), COUNT(*)\nFROM EMPLOYEE\nGROUP BY Department\nHAVING AVG(Salary) > 40000;",tip:"Remember: WHERE filters rows; HAVING filters groups."},
  "Python–SQL connectivity":{code:"import mysql.connector\ncon = mysql.connector.connect(host=\"localhost\", user=\"root\", password=\"...\", database=\"school\")\ncur = con.cursor()\ncur.execute(\"SELECT * FROM STUDENT\")\nfor row in cur.fetchall():\n    print(row)\ncon.close()",tip:"Use parameterised queries for values supplied by users. Never build SQL by joining untrusted input."}
 };
-let state = JSON.parse(localStorage.getItem("mpt-progress")||'{"done":[],"scores":{},"attempts":{},"weak":[]}');
+function loadProgressState(){
+ let fallback={done:[],scores:{},attempts:{},weak:[],mastery:{}};
+ try{
+  let saved=JSON.parse(localStorage.getItem("mpt-progress")||"null");
+  if(saved&&typeof saved==="object"&&!Array.isArray(saved))return {
+   done:Array.isArray(saved.done)?saved.done:[],
+   scores:saved.scores&&typeof saved.scores==="object"?saved.scores:{},
+   attempts:saved.attempts&&typeof saved.attempts==="object"?saved.attempts:{},
+   weak:Array.isArray(saved.weak)?saved.weak:[],
+   mastery:saved.mastery&&typeof saved.mastery==="object"?saved.mastery:{}
+  };
+ }catch(error){console.warn("Saved progress could not be read; starting with a clean progress record.",error);}
+ return fallback;
+}
+let state=loadProgressState();
 let currentSubject="CS",currentTopic=null,quizIndex=0,quizChoice=null,quizSet=[];
 const allTopics=()=>Object.entries(curriculum).flatMap(([subject,units])=>units.flatMap(unit=>unit.topics.map(([name,desc])=>({subject,unit:unit.unit,marks:unit.marks,name,desc,id:subject+"|"+name}))));
-const save=()=>localStorage.setItem("mpt-progress",JSON.stringify(state));
+const save=()=>{try{localStorage.setItem("mpt-progress",JSON.stringify(state));}catch(error){console.warn("Progress could not be saved in this browser.",error);}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const topicQuestion=t=>questions[t.name]||[{q:"Which is the best way to strengthen this topic?",o:["Memorise without practice","Study an example, attempt a question and review mistakes","Skip the topic","Only read the heading"],a:1,e:"Active practice followed by feedback is an effective way to build understanding."}];
 function stats(){let all=allTopics(),done=all.filter(t=>state.done.includes(t.id)).length,attempts=Object.values(state.attempts).reduce((a,b)=>a+b,0),scores=Object.values(state.scores),avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;return{done,total:all.length,attempts,avg};}
