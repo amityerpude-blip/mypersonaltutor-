@@ -259,7 +259,7 @@ function finishAdaptive(){
  '<h1 class="page-title">Your adaptive learning report</h1><p class="muted">The tutor updated mastery estimates using '+adaptiveRun.total+' answered questions.</p>'+
  '<div class="stats"><div class="stat"><small>Diagnostic score</small><strong>'+Math.round(adaptiveRun.correct/Math.max(1,adaptiveRun.total)*100)+'%</strong><div class="sub">'+adaptiveRun.correct+' correct of '+adaptiveRun.total+'</div></div><div class="stat"><small>Topics needing attention</small><strong>'+weak.length+'</strong><div class="sub">Based on current mastery</div></div><div class="stat"><small>Topics touched</small><strong>'+adaptiveRun.asked.length+'</strong><div class="sub">Adaptive question selection</div></div><div class="stat"><small>Next action</small><strong style="font-size:18px">Revise</strong><div class="sub">Start with your lowest mastery</div></div></div>'+
  '<div class="ai-grid"><section class="panel"><h3>Personalised revision plan</h3>'+
- (weak.length?weak.map((x,i)=>'<div class="recommend"><div class="rec-icon">'+(i+1)+'</div><div><strong>'+esc(x.name)+' · '+x.m.mastery+'% mastery</strong><p>'+esc(Object.keys(x.m.errors||{}).sort((a,b)=>x.m.errors[b]-x.m.errors[a])[0]||'Revise the concept and solve a worked example.')+'</p><button class="small-btn" onclick="openTopic(\\''+esc(x.id)+'\\')">Open lesson →</button></div></div>').join(''):'<p class="muted">Good progress. Continue with application-level practice and revisit topics periodically.</p>')+
+ (weak.length?weak.map((x,i)=>'<div class="recommend"><div class="rec-icon">'+(i+1)+'</div><div><strong>'+esc(x.name)+' · '+x.m.mastery+'% mastery</strong><p>'+esc(Object.keys(x.m.errors||{}).sort((a,b)=>x.m.errors[b]-x.m.errors[a])[0]||'Revise the concept and solve a worked example.')+'</p><button class="small-btn" onclick="openTopic(\''+esc(x.id)+'\')">Open lesson →</button></div></div>').join(''):'<p class="muted">Good progress. Continue with application-level practice and revisit topics periodically.</p>')+
  '</section><section class="panel"><h3>What happens next?</h3><ol class="muted"><li>Revise the lowest mastery topic first.</li><li>Study the worked example and explain the concept in your own words.</li><li>Retry the adaptive diagnostic to check improvement.</li><li>Use Python and SQL practice for hands-on reinforcement.</li></ol><button class="primary" onclick="startAdaptive()">Retake adaptive diagnostic</button></section></div>';
 }
 function askTutor(){
@@ -269,7 +269,7 @@ function askTutor(){
  let best=matches[0];
  if(!best||best.score===0){target.innerHTML='<div class="ai-result"><strong>Try a more specific keyword.</strong><p>Examples: function scope, file modes, stack LIFO, SQL HAVING, Pandas iloc, histogram.</p></div>';return;}
  let t=allTopics().find(x=>x.subject===best.q.subject&&x.name===best.q.topic);
- target.innerHTML='<div class="ai-result"><strong>Suggested topic: '+esc(best.q.topic)+'</strong><p>'+esc(best.q.why)+'</p><p><strong>Common misconception:</strong> '+esc(best.q.mis)+'</p>'+(t?'<button class="small-btn" onclick="openTopic(\\''+esc(t.id)+'\\')">Open this lesson →</button>':'')+'</div>';
+ target.innerHTML='<div class="ai-result"><strong>Suggested topic: '+esc(best.q.topic)+'</strong><p>'+esc(best.q.why)+'</p><p><strong>Common misconception:</strong> '+esc(best.q.mis)+'</p>'+(t?'<button class="small-btn" onclick="openTopic(\''+esc(t.id)+'\')">Open this lesson →</button>':'')+'</div>';
 }
 
 home();
