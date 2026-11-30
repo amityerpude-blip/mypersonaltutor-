@@ -29,12 +29,12 @@ The topic map follows the official CBSE 2026–27 Class XII curriculum:
 ## Adaptive engine: current implementation and limitations
 The current adaptive tutor is a **transparent, rule-based adaptive learning engine**, not a connected generative LLM. It:
 1. Selects diagnostic questions from a curated question bank, prioritising unseen and lower-mastery topics.
-2. Updates a topic mastery estimate after each response.
+2. Updates a topic mastery estimate with **Bayesian Knowledge Tracing (BKT)** after each response, using estimated prior knowledge, guess, slip and learning probabilities.
 3. Tags incorrect responses with a likely misconception.
 4. Uses mastery and error history to recommend revision topics and question level.
 5. Stores the learning profile in the student's browser only.
 
-This implementation deliberately does not put an AI provider API key in public client-side JavaScript. To add conversational LLM explanations or dynamically generated questions, deploy a secure server/API endpoint, keep the provider key on that server, validate requests, and send only the minimum student data required. The browser-only version remains usable without that service.
+The BKT parameters are initial educational defaults and should be calibrated against real student response data before research-grade evaluation. This implementation deliberately does not put an AI provider API key in public client-side JavaScript. To add conversational LLM explanations or dynamically generated questions, deploy a secure server/API endpoint, keep the provider key on that server, validate requests, and send only the minimum student data required. The browser-only version remains usable without that service.
 
 ## Important notes
 - Progress is local to the browser/device and is not synchronised between devices.
