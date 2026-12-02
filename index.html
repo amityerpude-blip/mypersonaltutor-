@@ -241,6 +241,8 @@ function flashcardDeck(t){
   const head=point.split(/[,(:]/)[0].trim().split(/\s+/).slice(0,7).join(" ");
   cards.push({front:"Explain: "+(head||("key concept "+(i+1)))+"?",back:point,kind:"Key concept"});
  });
+ const practicePrompts=[["Recall the essentials","List the important terms, features and rules for "+t.name+".\n\n"+t.desc,"Quick recall"],["Explain the purpose","Why is "+t.name+" useful? Give one suitable example.\n\n"+t.desc,"Understanding"],["Compare and distinguish","Identify two important distinctions or rules in "+t.name+".\n\n"+t.desc,"Concept check"],["Apply the concept","Describe how you would use "+t.name+" to solve a small real-world problem.\n\n"+t.desc,"Application"],["Code / command challenge","Write a short Python statement, SQL query, truth table or step-by-step procedure that demonstrates "+t.name+".\n\nUse this syllabus checklist: "+t.desc,"Practice challenge"],["Exam-ready answer","Write a concise 3–4 line answer covering the key points of "+t.name+".\n\n"+t.desc,"Exam practice"]];
+ while(cards.length<6){const p=practicePrompts[cards.length-1];cards.push({front:p[0]+": "+t.name+"?",back:p[1],kind:p[2]});}
  const detailedCards={
  "Python revision":[
   ["Concept · Python building blocks","A Python program uses literals, variables, expressions, operators, statements, functions and modules. Indentation defines code blocks."],
